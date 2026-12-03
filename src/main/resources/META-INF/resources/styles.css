@@ -1,0 +1,96 @@
+/* Cabpool: one Lumo-based transit design system across every route. */
+html {
+  --ink:#172b36; --muted:#536571; --accent:#f4bd50; --line:#dfe5e8; --surface:#fff; --canvas:#f5f7f8;
+  --lumo-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --lumo-font-size-m:1rem; --lumo-font-size-s:.875rem; --lumo-font-size-xs:.8125rem;
+  --lumo-primary-color:var(--accent); --lumo-primary-text-color:#795000; --lumo-primary-contrast-color:var(--ink);
+  --lumo-body-text-color:var(--ink); --lumo-header-text-color:var(--ink); --lumo-secondary-text-color:var(--muted);
+  --lumo-base-color:#fff; --lumo-border-radius-m:8px; --lumo-border-radius-l:12px;
+  --lumo-size-m:44px; --lumo-shade-5pct:#f5f7f8; --lumo-shade-10pct:#e8edef;
+}
+* {box-sizing:border-box} body {margin:0;background:var(--canvas)}
+h1,h2,h3,p{margin-top:0} h1{font-size:2.5rem;line-height:1.15;letter-spacing:-.045em;font-weight:650;margin-bottom:16px}
+h2{font-size:1.25rem;letter-spacing:-.02em;font-weight:650} h3{font-size:1rem;font-weight:650;margin-bottom:8px}
+p{line-height:1.65;color:var(--muted)} a{color:#795000;font-weight:550;text-decoration:none}a:hover{text-decoration:underline}
+vaadin-button{font-weight:600;cursor:pointer}vaadin-button[theme~="primary"]{box-shadow:none}
+vaadin-text-field,vaadin-email-field,vaadin-password-field,vaadin-date-picker,vaadin-time-picker,vaadin-integer-field,vaadin-big-decimal-field{--lumo-contrast-10pct:#edf1f3}
+vaadin-text-field::part(label),vaadin-email-field::part(label),vaadin-password-field::part(label),vaadin-date-picker::part(label),vaadin-time-picker::part(label){font-size:.875rem}
+vaadin-app-layout::part(drawer){background:var(--ink);border:0;width:248px}
+vaadin-app-layout::part(navbar){background:white;border-bottom:1px solid var(--line)}
+.sidebar{display:flex;flex-direction:column;min-height:100%;padding:32px 20px;color:white}
+.brand{display:flex;gap:12px;align-items:center;color:inherit}.brand vaadin-icon{color:var(--accent);width:28px;height:28px}.brand-name{font-size:1.7rem;font-weight:750;letter-spacing:-.06em}
+.nav-caption{font-size:.7rem;letter-spacing:.13em;color:#a6b6bf;margin:40px 12px 16px;display:block}
+/* Vaadin renders the anchor inside its shadow DOM. Style its exported part
+   explicitly so the light-theme link color cannot leak into the dark drawer. */
+.sidebar vaadin-side-nav-item {
+  margin: 4px 0;
+  font-size: .95rem;
+}
+.sidebar vaadin-side-nav-item::part(link) {
+  padding: 13px 12px;
+  border-radius: 8px;
+  color: #d4e0e6;
+  text-decoration: none;
+}
+.sidebar vaadin-side-nav-item::part(link):hover,
+.sidebar vaadin-side-nav-item::part(link):focus-visible,
+.sidebar vaadin-side-nav-item[current]::part(link) {
+  color: #fff;
+  background: #2b424e;
+  text-decoration: none;
+}
+.sidebar vaadin-side-nav-item::part(link):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.sidebar-footer{margin-top:auto;padding-top:56px}.sidebar-footer vaadin-button{color:#cbd6dc;background:transparent;padding-left:0}
+.profile-mini,.profile-person,.passenger-person{display:flex;gap:12px;align-items:center}.profile-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.profile-name{font-size:.95rem;overflow-wrap:anywhere}
+.sidebar .muted{color:#a6b6bf}.avatar{display:flex;align-items:center;justify-content:center;background:#e9eff2;color:var(--ink);width:36px;height:36px;border-radius:50%;font-weight:650;flex-shrink:0}
+.topbar{width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 32px 8px 16px;min-height:66px}.topbar-start{display:flex;align-items:center;gap:8px;font-weight:550}.topbar-note{color:var(--muted);font-size:.875rem}
+.page{max-width:1280px;margin:auto;padding:48px 48px 64px}.page-heading{max-width:780px;margin-bottom:32px}.page-heading p{font-size:1.05rem;margin-bottom:0}
+.eyebrow{display:block;font-size:.75rem;font-weight:700;letter-spacing:.12em;margin-bottom:16px;color:#76602c}.muted{color:var(--muted)}.small{font-size:.875rem;line-height:1.5}
+.search-panel{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:16px;align-items:end;background:white;padding:20px 24px 24px;border:1px solid var(--line);border-radius:12px;margin-bottom:36px}
+.search-panel>*{min-width:0;width:100%}.search-panel vaadin-button{margin-bottom:2px}
+.section-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:16px}.section-heading h2{margin:0}.section-heading .muted{font-size:.875rem}
+.ride-list{display:flex;flex-direction:column;gap:12px}.ride-card{display:grid;grid-template-columns:94px minmax(180px,1fr) 110px 110px 86px;gap:24px;align-items:center;background:white;border:1px solid var(--line);border-radius:12px;padding:26px 24px;transition:border-color .15s}
+.ride-card:hover{border-color:#a6b6bf}.ride-date{display:flex;flex-direction:column;gap:6px}.departure-time{font-size:1.5rem;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ride-route{display:flex;flex-direction:column;gap:14px}.route-point{display:flex;gap:12px;align-items:center;position:relative}.route-point>span:not(.stop-dot){font-weight:600;font-size:.95rem}
+.stop-dot{display:inline-block;width:9px;height:9px;border:2px solid #7a8c96;border-radius:50%;flex-shrink:0;position:relative}.route-point:first-child .stop-dot:after{content:"";width:1px;height:24px;background:#c7d0d5;position:absolute;top:7px;left:2px}
+.destination-dot{border-color:#ba8525;background:var(--accent)}.ride-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;margin-left:21px}
+.ride-seats{display:flex;flex-direction:column;gap:7px;align-items:flex-start}.ride-seats vaadin-icon{width:20px;height:20px;color:#70838f}.status-badge{font-size:.75rem;display:inline-block;width:fit-content;padding:4px 9px;border-radius:5px;background:#eef3f5;color:#405563;text-transform:capitalize;font-weight:600}
+.status-badge.open{background:#e9f3ed;color:#246343}.status-badge.full,.status-badge.cancelled{background:#f9ede8;color:#914521}
+.ride-price{display:flex;flex-direction:column;gap:5px}.fare-amount{font-size:1.25rem;font-weight:650;letter-spacing:-.025em}.ride-link{font-size:.875rem;white-space:nowrap;border-bottom:1px solid #d8bc80;padding-bottom:4px;justify-self:end}
+.journey-note{margin-top:32px;padding:28px 32px;background:#eaf0f3;border-radius:12px;display:flex;gap:24px;align-items:center}.journey-note-mark{font-size:3rem;color:#657d8a;line-height:1}.journey-note-copy h3{margin:0 0 6px}.journey-note-copy p{margin:0;font-size:.95rem;max-width:720px}
+.empty-state{background:white;border:1px dashed #b7c6ce;border-radius:12px;text-align:center;padding:56px 24px}.empty-state vaadin-icon{color:#81949f;margin-bottom:16px}.empty-state p{margin-bottom:0}.history-label{display:block;font-size:.8125rem;color:var(--muted);margin:8px 4px}.history-item{margin-bottom:8px}
+.form-panel{background:white;border:1px solid var(--line);border-radius:12px;padding:28px;margin-bottom:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:32px}.form-grid>*{width:100%;min-width:0}.form-stack{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}.form-stack>*{width:100%}
+.form-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:24px}.form-actions span{font-size:.875rem;color:var(--muted)}
+.offer-layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(220px,1fr);gap:32px}.help-panel{padding:24px 4px}.help-panel h3{margin-top:24px}.help-panel p{font-size:.95rem}.account-panel{max-width:580px}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:28px;align-items:start}.detail-route{display:flex;flex-direction:column;gap:32px;padding:8px 0 32px}.detail-route .eyebrow{margin-bottom:6px;color:var(--muted)}.detail-route h3{font-size:1.25rem;margin:0;overflow-wrap:anywhere}.detail-route .route-point:first-child .stop-dot:after{height:72px}.cab-strip{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:20px;font-size:.875rem}
+.passenger-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #edf0f2;gap:16px}.passenger-row:last-child{border:0}.passenger-fare{font-weight:600;white-space:nowrap}.booking-panel{padding:28px;background:white;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;display:flex;flex-direction:column;gap:16px}.booking-panel h2{margin:0}.booking-price{font-size:2.8rem;font-weight:650;letter-spacing:-.05em;line-height:1.1}.booking-panel p{margin:0;font-size:.95rem}.fare-facts{border-block:1px solid var(--line);padding:16px 0}.fact-row{display:flex;justify-content:space-between;gap:16px;font-size:.875rem;padding:6px 0}.organizer-panel{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:12px}.organizer-panel h3{margin:0}
+.auth-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:white}.auth-story{background:var(--ink);color:white;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}.auth-story h1{color:white;font-size:3.8rem;white-space:pre-line;max-width:570px}.auth-story p{color:#c2d0d8;max-width:390px;font-size:1.1rem}.auth-story .eyebrow{color:var(--accent)}.auth-story-copy{padding-block:64px}.auth-footnote{color:#9eb1bc;font-size:.875rem}
+.auth-route{max-width:320px;margin-top:56px}.route-label{font-size:.75rem;letter-spacing:.13em;color:#afc0c9}.route-track{height:3px;background:var(--accent);position:relative;margin:24px 4px}.route-track:before,.route-track:after{content:"";width:11px;height:11px;border:3px solid var(--accent);background:var(--ink);position:absolute;top:-6px;border-radius:50%}.route-track:after{right:0;background:var(--accent)}
+.auth-form-side{display:flex;justify-content:center;align-items:center;padding:48px}.auth-form-wrap{width:100%;max-width:390px}.auth-form-wrap h1{font-size:2rem}.auth-form-wrap>p{margin-bottom:24px}.auth-switch{margin-top:24px;font-size:.95rem}.auth-form-wrap vaadin-login-form{width:100%;--lumo-size-m:48px}.auth-form-wrap vaadin-login-form-wrapper::part(form){padding:0}.auth-form-wrap vaadin-login-form-wrapper::part(form-title){font-size:2rem;letter-spacing:-.035em}
+@media(min-width:1400px){.page{padding-top:56px}.ride-card{gap:32px}}
+@media(max-width:1100px){.page{padding:32px 24px}.ride-card{grid-template-columns:80px 1fr 100px;gap:20px}.ride-seats{grid-column:2;flex-direction:row;align-items:center}.ride-price{grid-column:3;grid-row:1}.ride-link{grid-column:3;grid-row:2}.offer-layout{grid-template-columns:1fr}.help-panel{display:none}.auth-story{padding:40px 32px}.auth-story h1{font-size:3rem}.search-panel{grid-template-columns:1fr 1fr}.detail-layout{grid-template-columns:1fr}.booking-panel{max-width:none}}
+@media(max-width:700px){h1{font-size:2rem}.page{padding:28px 16px}.topbar{padding-right:16px}.topbar-note{display:none}.search-panel{padding:16px;gap:8px 12px}.search-panel vaadin-button{margin-top:16px}.ride-card{padding:20px 16px;grid-template-columns:66px minmax(0,1fr);gap:16px}.ride-price{grid-column:2;grid-row:auto;flex-direction:row;align-items:baseline;gap:8px}.ride-seats{grid-column:2;flex-wrap:wrap}.ride-link{grid-column:2;grid-row:auto;justify-self:start}.departure-time{font-size:1.25rem}.ride-date .small{font-size:.75rem}.ride-meta{margin-left:0}.section-heading{align-items:baseline}.section-heading .muted{white-space:nowrap}.journey-note{padding:20px;gap:16px}.form-panel,.booking-panel{padding:20px}.form-grid{grid-template-columns:1fr;gap:8px}.form-actions{flex-direction:column;align-items:stretch}.cab-strip{flex-direction:column;gap:8px}.auth-page{grid-template-columns:1fr}.auth-story{min-height:auto;padding:24px}.auth-story-copy,.auth-footnote{display:none}.auth-form-side{padding:32px 24px}.detail-route h3{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.sidebar vaadin-side-nav-item vaadin-icon { color: #c1d2dc; }
+.sidebar vaadin-side-nav-item[current] vaadin-icon { color: #fff; }
+
+
+.form-feedback { color:#842d2d; background:#fff1ef; border-left:3px solid #b43434; padding:12px 16px; margin-bottom:16px; }
+.form-feedback:empty { display:none; }
+.ride-main, .passenger-person, .detail-main, .booking-panel { min-width:0; }
+.ride-route, .page-heading, .passenger-person, .cab-strip { overflow-wrap:anywhere; }
+.ride-date { align-self:start; }
+.offer-page .help-panel { display:block; }
+@media (max-width:400px) {
+  .search-panel { grid-template-columns:1fr; }
+  .search-panel vaadin-button { margin-top:8px; }
+  .section-heading { gap:8px; flex-wrap:wrap; }
+}
+
+.sidebar .nav-brand { display:block; width:fit-content; color:#fff; border-radius:8px; }
+.sidebar .nav-brand:hover { color:#fff; text-decoration:none; }
+.sidebar .nav-brand:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
